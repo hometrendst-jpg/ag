@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>GENZ FITNESS – Login / Sign Up</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --red: #e50914;
+            --bg: #060606;
+            --bg2: #0d0d0d;
+            --card: #111;
+            --border: #1e1e1e;
+            --text: #f0f0f0;
+            --muted: #777;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600')center/cover no-repeat;
+            filter: brightness(0.08);
+            z-index: 0;
+        }
+
+        .auth-wrap {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            letter-spacing: 4px;
+            color: #fff;
+        }
+
+        .logo-text span {
+            color: var(--red);
+        }
+
+        .logo-sub {
+            font-size: 0.78rem;
+            color: var(--muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .auth-box {
+            background: rgba(17, 17, 17, 0.95);
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 40px 36px;
+            backdrop-filter: blur(20px);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            margin-bottom: -1px;
+        }
+
+        .tab.active {
+            color: var(--red);
+            border-bottom-color: var(--red);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .field input {
+            width: 100%;
+            background: #0d0d0d;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 13px 16px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field input:focus {
+            border-color: var(--red);
+        }
+
+        .field input::placeholder {
+            color: #444;
+        }
+
+        .phone-wrap {
+            display: flex;
+            gap: 8px;
+        }
+
+        .phone-prefix {
+            background: #0d0d0d;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 13px 12px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 15px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-auth:hover {
+            background: #c0070f;
+            transform: translateY(-1px);
+        }
+
+        .btn-auth:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .msg {
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-top: 14px;
+            display: none;
+        }
+
+        .msg.error {
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            color: #ff6b6b;
+        }
+
+        .msg.success {
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            color: #25d366;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .back-link a {
+            color: var(--muted);
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-link a:hover {
+            color: var(--red);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media(max-width:480px) {
+            .auth-box {
+                padding: 28px 20px;
+            }
+
+            .auth-wrap {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-overlay"></div>
+    <div class="auth-wrap">
+        <div class="logo">
+            <div class="logo-text">GENZ<span> FITNESS</span></div>
+            <div class="logo-sub">Member Portal</div>
+        </div>
+        <div class="auth-box">
+            <div class="tabs">
+                <div class="tab active" id="tabSignin" onclick="switchTab('signin')">Sign In</div>
+                <div class="tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</div>
+            </div>
+
+            <!-- SIGN IN -->
+            <div class="form-section active" id="signinForm">
+                <div class="field"><label>Email Address</label><input type="email" id="siEmail"
+                        placeholder="you@email.com" /></div>
+                <div class="field"><label>Password</label><input type="password" id="siPass"
+                        placeholder="Your password" /></div>
+                <button class="btn-auth" id="signinBtn" onclick="doSignin()">Sign In</button>
+                <div class="msg" id="siMsg"></div>
+            </div>
+
+            <!-- SIGN UP -->
+            <div class="form-section" id="signupForm">
+                <div class="field"><label>Full Name</label><input type="text" id="suName"
+                        placeholder="e.g. Raman Kumar" /></div>
+                <div class="field">
+                    <label>Mobile Number</label>
+                    <div class="phone-wrap">
+                        <span class="phone-prefix">+91</span>
+                        <input type="tel" id="suPhone" placeholder="98765 43210" maxlength="10" />
+                    </div>
+                </div>
+                <div class="field"><label>Email Address</label><input type="email" id="suEmail"
+                        placeholder="you@email.com" /></div>
+                <div class="field"><label>Password</label><input type="password" id="suPass"
+                        placeholder="Min. 6 characters" /></div>
+                <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Account</button>
+                <div class="msg" id="suMsg"></div>
+            </div>
+        </div>
+        <div class="back-link"><a href="index.html">← Back to GENZ FITNESS</a></div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        // ⚠️ Replace with your Firebase config from Firebase Console
+        const firebaseConfig = {
+            apiKey: "AIzaSyPLACEHOLDER",
+            authDomain: "genz-fitness.firebaseapp.com",
+            projectId: "genz-fitness",
+            storageBucket: "genz-fitness.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+
+        let app, auth, db;
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            window._auth = auth;
+            window._db = db;
+            window._firestore = { doc, setDoc, serverTimestamp };
+        } catch (e) { console.warn("Firebase not configured:", e); }
+
+        window.doSignin = async function () {
+            const email = document.getElementById('siEmail').value.trim();
+            const pass = document.getElementById('siPass').value;
+            const btn = document.getElementById('signinBtn');
+            const msg = document.getElementById('siMsg');
+            if (!email || !pass) { showMsg('siMsg', 'error', 'Please fill in all fields.'); return; }
+            btn.innerHTML = '<span class="spinner"></span>Signing in...'; btn.disabled = true;
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                showMsg('siMsg', 'success', '✅ Logged in! Redirecting...');
+                setTimeout(() => { window.location.href = 'profile.html'; }, 1000);
+            } catch (e) {
+                showMsg('siMsg', 'error', getFBError(e.code));
+                btn.innerHTML = 'Sign In'; btn.disabled = false;
+            }
+        };
+
+        window.doSignup = async function () {
+            const name = document.getElementById('suName').value.trim();
+            const phone = document.getElementById('suPhone').value.trim();
+            const email = document.getElementById('suEmail').value.trim();
+            const pass = document.getElementById('suPass').value;
+            const btn = document.getElementById('signupBtn');
+            if (!name || !phone || !email || !pass) { showMsg('suMsg', 'error', 'Please fill in all fields.'); return; }
+            if (phone.length < 10) { showMsg('suMsg', 'error', 'Enter a valid 10-digit mobile number.'); return; }
+            if (pass.length < 6) { showMsg('suMsg', 'error', 'Password must be at least 6 characters.'); return; }
+            btn.innerHTML = '<span class="spinner"></span>Creating account...'; btn.disabled = true;
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                await updateProfile(cred.user, { displayName: name });
+                await setDoc(doc(db, 'users', cred.user.uid), {
+                    name, phone: '+91' + phone, email,
+                    createdAt: serverTimestamp(), currentPlan: '', joinDate: new Date().toISOString()
+                });
+                showMsg('suMsg', 'success', '✅ Account created! Redirecting...');
+                setTimeout(() => { window.location.href = 'profile.html'; }, 1000);
+            } catch (e) {
+                showMsg('suMsg', 'error', getFBError(e.code));
+                btn.innerHTML = 'Create Account'; btn.disabled = false;
+            }
+        };
+    </script>
+    <script>
+        function switchTab(tab) {
+            document.getElementById('signinForm').classList.toggle('active', tab === 'signin');
+            document.getElementById('signupForm').classList.toggle('active', tab === 'signup');
+            document.getElementById('tabSignin').classList.toggle('active', tab === 'signin');
+            document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+        }
+        function showMsg(id, type, text) {
+            const el = document.getElementById(id);
+            el.className = 'msg ' + type; el.textContent = text; el.style.display = 'block';
+        }
+        function getFBError(code) {
+            const map = {
+                'auth/user-not-found': 'No account found with this email.',
+                'auth/wrong-password': 'Incorrect password. Try again.',
+                'auth/email-already-in-use': 'This email is already registered. Sign in instead.',
+                'auth/invalid-email': 'Please enter a valid email address.',
+                'auth/weak-password': 'Password is too weak. Use at least 6 characters.',
+                'auth/network-request-failed': 'Network error. Check your internet connection.',
+                'auth/invalid-credential': 'Invalid email or password.',
+            };
+            return map[code] || 'Something went wrong. Please try again.';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Admin – GENZ FITNESS Payment Tracker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --red: #e50914;
+            --bg: #060606;
+            --bg2: #0d0d0d;
+            --card: #111;
+            --border: #1e1e1e;
+            --text: #f0f0f0;
+            --muted: #777;
+            --green: #25d366;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 5%;
+            background: #0a0a0a;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .admin-badge {
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            color: var(--red);
+            padding: 5px 14px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 32px 5%;
+        }
+
+        /* Lock screen */
+        #lockScreen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lock-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .lock-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .lock-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--red);
+            margin-bottom: 8px;
+        }
+
+        .lock-sub {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 28px;
+        }
+
+        .lock-input {
+            width: 100%;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 13px 16px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .lock-input:focus {
+            border-color: var(--red);
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lock-btn:hover {
+            background: #c0070f;
+        }
+
+        .lock-err {
+            color: #ff6b6b;
+            font-size: 0.82rem;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.4rem;
+            color: var(--red);
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 16px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--red);
+        }
+
+        .filter-select {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .export-btn {
+            padding: 11px 22px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .export-btn:hover {
+            background: #1da851;
+        }
+
+        .refresh-btn {
+            padding: 11px 20px;
+            background: var(--card);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .refresh-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        /* Table */
+        .table-wrap {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: auto;
+            margin-bottom: 32px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th {
+            background: #140808;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th:hover {
+            color: var(--red);
+        }
+
+        td {
+            padding: 13px 16px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #161616;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(229, 9, 20, 0.04);
+        }
+
+        .badge-paid {
+            background: rgba(37, 211, 102, 0.12);
+            color: var(--green);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background: rgba(229, 9, 20, 0.12);
+            color: var(--red);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .amount-cell {
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        /* Add manual payment */
+        .add-section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            margin-bottom: 32px;
+        }
+
+        .add-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--red);
+        }
+
+        .add-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .add-input {
+            width: 100%;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .add-input:focus {
+            border-color: var(--red);
+        }
+
+        .add-btn {
+            padding: 11px 24px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            align-self: end;
+        }
+
+        .add-btn:hover {
+            background: #c0070f;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--red);
+            border-radius: 2px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--green);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            z-index: 9999;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media(max-width:768px) {
+            .toolbar {
+                flex-direction: column;
+            }
+
+            .search-input,
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Lock Screen -->
+    <div id="lockScreen">
+        <div class="lock-box">
+            <div class="lock-icon">🔐</div>
+            <div class="lock-title">Admin Access</div>
+            <div class="lock-sub">Enter the admin password to access the GENZ FITNESS payment tracker.</div>
+            <input type="password" class="lock-input" id="adminPass" placeholder="••••••••"
+                onkeypress="if(event.key==='Enter')unlock()" />
+            <button class="lock-btn" onclick="unlock()">Unlock Dashboard</button>
+            <div class="lock-err" id="lockErr">❌ Incorrect password. Try again.</div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">GENZ<span> FITNESS</span> <span
+                style="font-size:1rem;color:var(--muted);letter-spacing:1px">ADMIN</span></div>
+        <div class="admin-badge">Payment Tracker</div>
+    </nav>
+
+    <div class="container" id="dashContent" style="display:none">
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-num" id="sTotal">₹0</div>
+                <div class="stat-label">Total Collected</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="sCount">0</div>
+                <div class="stat-label">Total Payments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="sToday">₹0</div>
+                <div class="stat-label">Collected Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="sMembers">0</div>
+                <div class="stat-label">Unique Members</div>
+            </div>
+        </div>
+
+        <!-- Add Manual Payment -->
+        <div class="add-section">
+            <div class="add-title">➕ Add Manual Payment Record</div>
+            <div class="add-grid">
+                <input class="add-input" id="aName" placeholder="Member Name *" />
+                <input class="add-input" id="aPhone" placeholder="Phone *" />
+                <input class="add-input" id="aEmail" placeholder="Email (optional)" />
+                <select class="add-input" id="aPlan">
+                    <option value="">Select Plan *</option>
+                    <option>Junior Monthly – ₹500</option>
+                    <option>Adult Monthly – ₹1000</option>
+                    <option>Online Training – ₹1000</option>
+                    <option>Special Offer 3M – ₹1300</option>
+                    <option>Welfare Plan – ₹600</option>
+                    <option>Junior Annual – ₹5000</option>
+                    <option>Adult Annual – ₹10000</option>
+                    <option>Personal Training – ₹5000</option>
+                </select>
+                <input class="add-input" id="aAmount" type="number" placeholder="Amount (₹) *" />
+                <input class="add-input" id="aDate" type="date" />
+                <button class="add-btn" onclick="addPayment()">Add Record</button>
+            </div>
+        </div>
+
+        <!-- Payments Table -->
+        <div class="section-title">All Payment Records</div>
+        <div class="toolbar">
+            <input class="search-input" id="searchInput" placeholder="🔍 Search by name, phone, or plan..."
+                oninput="filterTable()" />
+            <select class="filter-select" id="planFilter" onchange="filterTable()">
+                <option value="">All Plans</option>
+                <option>Junior Monthly – ₹500</option>
+                <option>Adult Monthly – ₹1000</option>
+                <option>Online Training – ₹1000</option>
+                <option>Special Offer 3M – ₹1300</option>
+                <option>Welfare Plan – ₹600</option>
+                <option>Junior Annual – ₹5000</option>
+                <option>Adult Annual – ₹10000</option>
+                <option>Personal Training – ₹5000</option>
+            </select>
+            <button class="refresh-btn" onclick="loadPayments()">🔄 Refresh</button>
+            <button class="export-btn" onclick="exportCSV()">📥 Export CSV</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date & Time</th>
+                        <th>Member Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="payTable"></tbody>
+            </table>
+            <div class="no-data" id="noData" style="display:none">
+                <div style="font-size:2.5rem;margin-bottom:12px">📋</div>
+                <p>No payment records found.</p>
+            </div>
+        </div>
+        <div style="color:var(--muted);font-size:0.78rem;text-align:right" id="tableInfo"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, orderBy, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyPLACEHOLDER",
+            authDomain: "genz-fitness.firebaseapp.com",
+            projectId: "genz-fitness",
+            storageBucket: "genz-fitness.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+
+        let db;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            window._db = db;
+            window._firestore = { collection, addDoc, getDocs, deleteDoc, doc, orderBy, query, serverTimestamp };
+        } catch (e) { console.warn("Firebase error", e); }
+
+        window.loadPayments = async function () {
+            const tbody = document.getElementById('payTable');
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--muted)">Loading...</td></tr>';
+            let payments = JSON.parse(localStorage.getItem('genz_payments') || '[]');
+            if (db) {
+                try {
+                    const q = query(collection(db, 'payments'), orderBy('timestamp', 'desc'));
+                    const snap = await getDocs(q);
+                    payments = [];
+                    snap.forEach(d => payments.push({ id: d.id, ...d.data() }));
+                } catch (e) { console.warn('Fetch error', e); }
+            }
+            window._allPayments = payments;
+            renderTable(payments);
+        };
+
+        window.renderTable = function (payments) {
+            const tbody = document.getElementById('payTable');
+            tbody.innerHTML = '';
+            if (!payments.length) { document.getElementById('noData').style.display = 'block'; document.getElementById('tableInfo').textContent = ''; return; }
+            document.getElementById('noData').style.display = 'none';
+            let total = 0, todayTotal = 0, uniqueMembers = new Set();
+            const today = new Date().toDateString();
+            payments.forEach((p, i) => {
+                const amt = p.amount || 0;
+                total += amt;
+                uniqueMembers.add(p.phone || p.email || p.userName || '?');
+                const pDate = p.date ? new Date(p.date) : (p.timestamp?.toDate ? p.timestamp.toDate() : new Date());
+                if (pDate.toDateString() === today) todayTotal += amt;
+                tbody.innerHTML += `<tr>
+      <td>${i + 1}</td>
+      <td>${p.date || '—'}</td>
+      <td>${p.userName || p.name || '—'}</td>
+      <td>${p.userPhone || p.phone || '—'}</td>
+      <td>${p.userEmail || p.email || '—'}</td>
+      <td>${p.plan || '—'}</td>
+      <td class="amount-cell">₹${amt.toLocaleString('en-IN')}</td>
+      <td><span class="badge-paid">Paid</span></td>
+      <td><button onclick="deletePayment('${p.id || i}')" style="background:none;border:1px solid #333;color:var(--muted);padding:4px 10px;border-radius:4px;cursor:pointer;font-size:0.75rem;transition:all 0.2s" onmouseover="this.style.borderColor='var(--red)';this.style.color='var(--red)'" onmouseout="this.style.borderColor='#333';this.style.color='var(--muted)'">🗑 Del</button></td>
+    </tr>`;
+            });
+            document.getElementById('sTotal').textContent = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('sCount').textContent = payments.length;
+            document.getElementById('sToday').textContent = '₹' + todayTotal.toLocaleString('en-IN');
+            document.getElementById('sMembers').textContent = uniqueMembers.size;
+            document.getElementById('tableInfo').textContent = `Showing ${payments.length} record${payments.length !== 1 ? 's' : ''} · Total: ₹${total.toLocaleString('en-IN')}`;
+        };
+
+        window.filterTable = function () {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const plan = document.getElementById('planFilter').value;
+            const filtered = (window._allPayments || []).filter(p => {
+                const matchSearch = !search ||
+                    (p.userName || p.name || '').toLowerCase().includes(search) ||
+                    (p.phone || p.userPhone || '').includes(search) ||
+                    (p.plan || '').toLowerCase().includes(search) ||
+                    (p.email || p.userEmail || '').toLowerCase().includes(search);
+                const matchPlan = !plan || (p.plan || '').includes(plan.split('–')[0].trim());
+                return matchSearch && matchPlan;
+            });
+            renderTable(filtered);
+        };
+
+        window.addPayment = async function () {
+            const name = document.getElementById('aName').value.trim();
+            const phone = document.getElementById('aPhone').value.trim();
+            const email = document.getElementById('aEmail').value.trim();
+            const plan = document.getElementById('aPlan').value;
+            const amount = parseInt(document.getElementById('aAmount').value) || 0;
+            const date = document.getElementById('aDate').value || new Date().toISOString().split('T')[0];
+            if (!name || !phone || !plan || !amount) { showToast('❌ Please fill required fields.', true); return; }
+            const record = {
+                userName: name, userPhone: phone, userEmail: email, plan, amount,
+                date: new Date(date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                status: 'paid', addedBy: 'admin'
+            };
+            if (db) {
+                try {
+                    await window._firestore.addDoc(window._firestore.collection(db, 'payments'), { ...record, timestamp: window._firestore.serverTimestamp() });
+                } catch (e) { console.warn('Add error', e); }
+            }
+            // Also save locally
+            const local = JSON.parse(localStorage.getItem('genz_payments') || '[]');
+            local.unshift({ ...record, id: Date.now().toString() });
+            localStorage.setItem('genz_payments', JSON.stringify(local));
+            // Clear inputs
+            ['aName', 'aPhone', 'aEmail', 'aAmount'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('aPlan').value = '';
+            showToast('✅ Payment record added!');
+            loadPayments();
+        };
+
+        window.deletePayment = async function (id) {
+            if (!confirm('Delete this payment record?')) return;
+            if (db && id && !isNaN(id) === false) {
+                try { await window._firestore.deleteDoc(window._firestore.doc(db, 'payments', id)); } catch (e) { }
+            }
+            const local = JSON.parse(localStorage.getItem('genz_payments') || '[]').filter(p => p.id !== id);
+            localStorage.setItem('genz_payments', JSON.stringify(local));
+            showToast('🗑 Record deleted.');
+            loadPayments();
+        };
+
+        window.exportCSV = function () {
+            const payments = window._allPayments || [];
+            if (!payments.length) { showToast('No data to export.', true); return; }
+            const headers = ['#', 'Date', 'Member Name', 'Phone', 'Email', 'Plan', 'Amount', 'Status'];
+            const rows = payments.map((p, i) => [i + 1, p.date || '', p.userName || p.name || '', p.userPhone || p.phone || '', p.userEmail || p.email || '', p.plan || '', p.amount || 0, 'Paid'].map(v => `"${v}"`).join(','));
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `GENZ_FITNESS_Payments_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            showToast('📥 CSV exported!');
+        };
+
+        function showToast(msg, isErr = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.background = isErr ? 'var(--red)' : 'var(--green)';
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // Auto-load after unlock
+        window.afterUnlock = loadPayments;
+    </script>
+    <script>
+        const ADMIN_PASS = 'genzadmin2024';
+        function unlock() {
+            const pass = document.getElementById('adminPass').value;
+            if (pass === ADMIN_PASS) {
+                document.getElementById('lockScreen').style.display = 'none';
+                document.getElementById('dashContent').style.display = 'block';
+                if (window.afterUnlock) window.afterUnlock();
+            } else {
+                document.getElementById('lockErr').style.display = 'block';
+                document.getElementById('adminPass').value = '';
+                setTimeout(() => document.getElementById('lockErr').style.display = 'none', 3000);
+            }
+        }
+    </script>
+</body>
+
+</html>

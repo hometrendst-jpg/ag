@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>My Profile – GENZ FITNESS</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --red: #e50914;
+            --bg: #060606;
+            --bg2: #0d0d0d;
+            --card: #111;
+            --border: #1e1e1e;
+            --text: #f0f0f0;
+            --muted: #777;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 5%;
+            background: rgba(6, 6, 6, 0.95);
+            border-bottom: 1px solid rgba(229, 9, 20, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-sm {
+            padding: 9px 20px;
+            border-radius: 4px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            border: 2px solid;
+            transition: all 0.2s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--muted);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red);
+        }
+
+        .btn-red:hover {
+            background: transparent;
+            color: var(--red);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        .profile-header {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 28px;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0a0a, #111);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--red), #7b0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .profile-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        .profile-email {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .profile-phone {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-top: 2px;
+        }
+
+        .member-badge {
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            color: var(--red);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.4rem;
+            color: var(--red);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--red);
+            border-radius: 2px;
+        }
+
+        .pay-table-wrap {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1a0a0a;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(229, 9, 20, 0.03);
+        }
+
+        .badge-paid {
+            background: rgba(37, 211, 102, 0.1);
+            color: #25d366;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background: rgba(229, 9, 20, 0.1);
+            color: var(--red);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .plan-info-card {
+            background: linear-gradient(135deg, #1a0a0a, #200d0d);
+            border: 1px solid var(--red);
+            border-radius: 8px;
+            padding: 28px;
+            margin-bottom: 32px;
+        }
+
+        .plan-info-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--red);
+            letter-spacing: 2px;
+        }
+
+        .plan-info-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .plan-info-desc {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-top: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--muted);
+        }
+
+        @media(max-width:768px) {
+            .profile-header {
+                grid-template-columns: auto 1fr;
+                gap: 16px;
+            }
+
+            .member-badge {
+                grid-column: 1/-1;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            table thead {
+                display: none;
+            }
+
+            td {
+                display: block;
+                padding: 8px 16px;
+            }
+
+            td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.7rem;
+                color: var(--muted);
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                margin-bottom: 2px;
+            }
+
+            tr {
+                display: block;
+                border-bottom: 1px solid var(--border);
+                padding: 8px 0;
+            }
+
+            tr:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">GENZ<span> FITNESS</span></a>
+        <div class="nav-actions">
+            <a href="index.html" class="btn-sm btn-outline">🏠 Home</a>
+            <button class="btn-sm btn-red" onclick="doLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="loadingState" class="loading">Loading your profile...</div>
+        <div id="profileContent" style="display:none">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="avatar" id="avatarEl">?</div>
+                <div>
+                    <div class="profile-name" id="profileName">Loading...</div>
+                    <div class="profile-email" id="profileEmail"></div>
+                    <div class="profile-phone" id="profilePhone"></div>
+                </div>
+                <div class="member-badge" id="memberBadge">Member</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-num" id="statTotal">₹0</div>
+                    <div class="stat-label">Total Paid</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="statPayments">0</div>
+                    <div class="stat-label">Payments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="statDays">0</div>
+                    <div class="stat-label">Days Member</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="statPlan">—</div>
+                    <div class="stat-label">Active Plan</div>
+                </div>
+            </div>
+
+            <!-- Current Plan -->
+            <div id="currentPlanSection" style="display:none">
+                <div class="section-title">Current Plan</div>
+                <div class="plan-info-card">
+                    <div class="plan-info-name" id="planName"></div>
+                    <div class="plan-info-price" id="planPrice"></div>
+                    <div class="plan-info-desc" id="planDesc"></div>
+                </div>
+            </div>
+
+            <!-- Payment History -->
+            <div class="section-title">Payment History</div>
+            <div class="pay-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Plan</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentTableBody"></tbody>
+                </table>
+                <div class="empty-state" id="noPayments" style="display:none">
+                    <div class="empty-icon">💳</div>
+                    <p>No payment records yet.</p>
+                    <p style="margin-top:8px;font-size:0.85rem"><a href="index.html#membership"
+                            style="color:var(--red);text-decoration:none">Choose a plan →</a></p>
+                </div>
+            </div>
+        </div>
+        <div id="notLoggedIn" style="display:none;text-align:center;padding:80px 20px;">
+            <div style="font-size:3rem;margin-bottom:20px">🔒</div>
+            <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--red);margin-bottom:12px">Please
+                Sign In</h2>
+            <p style="color:var(--muted);margin-bottom:24px">You need to be logged in to view your profile.</p>
+            <a href="login.html"
+                style="background:var(--red);color:#fff;padding:14px 32px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Sign
+                In / Sign Up</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, collection, query, where, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyPLACEHOLDER",
+            authDomain: "genz-fitness.firebaseapp.com",
+            projectId: "genz-fitness",
+            storageBucket: "genz-fitness.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+
+        let auth, db;
+        try {
+            const app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+        } catch (e) { console.warn("Firebase error", e); }
+
+        window.doLogout = async function () {
+            if (auth) await signOut(auth);
+            window.location.href = 'login.html';
+        };
+
+        function daysSince(dateStr) {
+            const d = new Date(dateStr);
+            return Math.floor((Date.now() - d.getTime()) / 86400000);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            document.getElementById('loadingState').style.display = 'none';
+            if (!user) {
+                document.getElementById('notLoggedIn').style.display = 'block';
+                return;
+            }
+            document.getElementById('profileContent').style.display = 'block';
+            // Basic info
+            const name = user.displayName || 'Member';
+            document.getElementById('avatarEl').textContent = name.charAt(0).toUpperCase();
+            document.getElementById('profileName').textContent = name;
+            document.getElementById('profileEmail').textContent = '📧 ' + user.email;
+            document.getElementById('memberBadge').textContent = '🏋️ GENZ Member';
+
+            // Firestore user data
+            let userData = {};
+            try {
+                const uDoc = await getDoc(doc(db, 'users', user.uid));
+                if (uDoc.exists()) userData = uDoc.data();
+            } catch (e) { }
+
+            if (userData.phone) document.getElementById('profilePhone').textContent = '📱 ' + userData.phone;
+            if (userData.joinDate) document.getElementById('statDays').textContent = daysSince(userData.joinDate);
+
+            // Payments
+            let payments = [];
+            try {
+                const q = query(collection(db, 'payments'), where('userId', '==', user.uid), orderBy('timestamp', 'desc'));
+                const snap = await getDocs(q);
+                snap.forEach(d => payments.push({ id: d.id, ...d.data() }));
+            } catch (e) { console.warn('Payments fetch error', e); }
+
+            const totalPaid = payments.reduce((s, p) => s + (p.amount || 0), 0);
+            document.getElementById('statTotal').textContent = '₹' + totalPaid.toLocaleString('en-IN');
+            document.getElementById('statPayments').textContent = payments.length;
+
+            if (payments.length > 0) {
+                const lastPlan = payments[0].plan || '';
+                document.getElementById('statPlan').textContent = lastPlan.split(' ')[0] || '—';
+                document.getElementById('currentPlanSection').style.display = 'block';
+                document.getElementById('planName').textContent = payments[0].plan || '';
+                document.getElementById('planPrice').textContent = '₹' + (payments[0].amount || 0).toLocaleString('en-IN');
+                document.getElementById('planDesc').textContent = 'Last payment on ' + (payments[0].date || '');
+
+                const tbody = document.getElementById('paymentTableBody');
+                payments.forEach((p, i) => {
+                    tbody.innerHTML += `<tr>
+        <td data-label="#">${i + 1}</td>
+        <td data-label="Date">${p.date || '—'}</td>
+        <td data-label="Plan">${p.plan || '—'}</td>
+        <td data-label="Amount" style="color:var(--red);font-weight:600">₹${(p.amount || 0).toLocaleString('en-IN')}</td>
+        <td data-label="Status"><span class="badge-paid">Paid</span></td>
+      </tr>`;
+                });
+            } else {
+                document.getElementById('noPayments').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>
